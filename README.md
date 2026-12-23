@@ -36,6 +36,11 @@ Portfolio Website → API Gateway → AWS Lambda → Amazon SES → Email Inbox
 - Sending emails using Amazon SES and Boto3
 - Testing and troubleshooting AWS services
 
+  
+## Live Project
+Visit My Portfolio Website
+http://127.0.0.1:5501/frontend/index.html
+
 ## Previous Project
 
 This project extends my Week 1 portfolio website:
