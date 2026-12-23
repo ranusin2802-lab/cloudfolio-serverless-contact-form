@@ -4,7 +4,7 @@ import boto3
 ses = boto3.client("ses", region_name="ap-south-1")
 
 # Replace this placeholder with your verified email when deploying.
-EMAIL = "ranusin2802@example.com"
+EMAIL = "YOUR_EMAIL@example.com"
 
 
 def lambda_handler(event, context):
