@@ -39,7 +39,7 @@ Portfolio Website → API Gateway → AWS Lambda → Amazon SES → Email Inbox
   
 ## Live Project
 Visit My Portfolio Website
-http://127.0.0.1:5501/frontend/index.html
+http://ranu-my-portfolio-website-2026.s3-website.ap-south-1.amazonaws.com
 
 ## Previous Project
 
