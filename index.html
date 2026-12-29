@@ -1,0 +1,220 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>My Portfolio</h1>
+
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Hello, I'm Ranu!</h2>
+
+        <p>Aspiring Cloud and DevOps Engineer</p>
+
+        <a href="#projects" class="btn">
+            View My Projects
+        </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+
+        <p>
+            I am an aspiring Cloud and DevOps Engineer.
+            I have knowledge of AWS, Linux, Git, Jenkins
+            and Docker. I enjoy learning new technologies
+            and building practical projects.
+        </p>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>My Skills</h2>
+
+        <ul>
+            <li>AWS</li>
+            <li>Linux</li>
+            <li>Git and GitHub</li>
+            <li>Jenkins</li>
+            <li>Docker</li>
+            <li>HTML and CSS</li>
+        </ul>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>My Projects</h2>
+
+        <div class="project">
+            <h3>Personal Portfolio Website</h3>
+
+            <p>
+                A personal portfolio created using HTML and CSS
+                and hosted on AWS S3.
+            </p>
+        </div>
+
+        <div class="project">
+            <h3>Docker Learning Project</h3>
+
+            <p>
+                Practising Docker commands and
+                container management.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+
+        <h2>Contact Me</h2>
+
+        <form id="contactForm">
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your Name"
+                required
+            >
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Your Email"
+                required
+            >
+
+            <textarea
+                id="message"
+                name="message"
+                placeholder="Your Message"
+                required
+            ></textarea>
+
+            <button type="submit" id="submitBtn">
+                Send Message
+            </button>
+
+            <p id="formStatus" role="status"></p>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 My Portfolio. All rights reserved.</p>
+    </footer>
+
+
+    <!-- AWS Lambda + API Gateway Connection -->
+    <script>
+
+        const API_URL =
+            "https://ruv2xh0r69.execute-api.ap-south-1.amazonaws.com/contact";
+
+        const form = document.getElementById("contactForm");
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const status = document.getElementById("formStatus");
+
+            const button = document.getElementById("submitBtn");
+
+            const formData = {
+
+                name: document.getElementById("name").value.trim(),
+
+                email: document.getElementById("email").value.trim(),
+
+                message: document.getElementById("message").value.trim()
+
+            };
+
+            button.disabled = true;
+
+            button.textContent = "Sending...";
+
+            status.textContent = "";
+
+            try {
+
+                const response = await fetch(API_URL, {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(formData)
+
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        result.message || "Submission failed"
+                    );
+
+                }
+
+                status.textContent = result.message;
+
+                form.reset();
+
+            }
+
+            catch (error) {
+
+                console.error("Contact form error:", error);
+
+                status.textContent =
+                    "Something went wrong. Please try again.";
+
+            }
+
+            finally {
+
+                button.disabled = false;
+
+                button.textContent = "Send Message";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+```
